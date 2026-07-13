@@ -1,1 +1,9 @@
+com\ojx\backend\dto\RegisterResponse.class
+com\ojx\backend\security\SecurityConfig.class
+com\ojx\backend\dto\RegisterRequest.class
+com\ojx\backend\service\UserService.class
+com\ojx\backend\controller\UserController.class
 com\ojx\backend\BackendApplication.class
+com\ojx\backend\repository\UserRepository.class
+com\ojx\backend\controller\HealthController.class
+com\ojx\backend\entity\User.class

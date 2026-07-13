@@ -9,12 +9,16 @@ import com.ojx.backend.dto.RegisterRequest;
 import com.ojx.backend.dto.RegisterResponse;
 import com.ojx.backend.entity.User;
 import com.ojx.backend.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
 public class UserService {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public RegisterResponse registerUser(RegisterRequest request) {
 
@@ -29,10 +33,8 @@ public class UserService {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
 
-        // NOTE:
-        // For now, we are storing the password directly.
-        // Tomorrow we'll replace this with BCrypt password hashing.
-        user.setPassword(request.getPassword());
+       
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         // Default values
         user.setRole("USER");
